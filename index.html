@@ -1,0 +1,406 @@
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    --purple: #7C3AED;
+    --purple-light: #F5F0FF;
+    --purple-mid: #C4B5FD;
+    --dark: #0F0A1E;
+    --mid: #6B7280;
+    --soft: #FAFAF9;
+    --border: #E5E7EB;
+    --white: #ffffff;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+  }
+  body { font-family: var(--sans); background: var(--white); color: var(--dark); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px); z-index: 100;
+  }
+  .nav-brand { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-price-tag {
+    font-family: var(--mono); font-size: 10px; color: var(--green);
+    background: var(--green-light); border: 1px solid #BBF7D0;
+    padding: 4px 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .nav-cta {
+    background: var(--purple); color: #fff; font-family: var(--sans);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 7px 18px; border: none; cursor: pointer; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: #6d28d9; }
+
+  /* HERO */
+  .hero { padding: 5rem 2.5rem 4rem; max-width: 860px; margin: 0 auto; }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--dark); color: #fff;
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 2rem;
+  }
+  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-mid); animation: pdot 1.8s ease-in-out infinite; }
+  @keyframes pdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }
+
+  .hero-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+  .hero-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.75rem; }
+  h1 { font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+  h1 em { font-style: italic; color: var(--purple); }
+  .hero-subtitle { font-size: 14px; color: var(--mid); margin-bottom: 2rem; line-height: 1.7; max-width: 420px; }
+  .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--purple); color: #fff; font-family: var(--sans);
+    font-size: 13px; font-weight: 600; padding: 12px 28px;
+    border: none; cursor: pointer; transition: background 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #6d28d9; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost {
+    background: transparent; color: var(--mid); font-family: var(--sans);
+    font-size: 13px; font-weight: 500; padding: 12px 20px;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+  /* BOOK MOCKUP */
+  .book-wrap { display: flex; justify-content: center; padding-top: 0.5rem; }
+  .book {
+    width: 180px; background: var(--purple);
+    padding: 2rem 1.5rem;
+    box-shadow: 8px 8px 0 #6d28d9, 16px 16px 0 #4c1d95;
+  }
+  .book-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .book-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .book-author { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .book-badge {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7); font-family: var(--mono);
+    font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 8px; display: inline-block; margin-bottom: 1rem;
+  }
+  .book-chapters { display: flex; flex-direction: column; gap: 4px; }
+  .book-ch { font-size: 8px; color: rgba(255,255,255,0.3); font-family: var(--mono); letter-spacing: 0.06em; }
+  .book-ch.done { color: rgba(255,255,255,0.9); }
+  .book-ch.wip  { color: var(--purple-mid); }
+
+  /* PRICE BOX */
+  .price-box { border: 1px solid var(--border); padding: 1.5rem; margin-top: 1.5rem; background: var(--soft); }
+  .price-box-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.75rem; }
+  .price-row { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .price-full { font-size: 13px; color: var(--mid); text-decoration: line-through; }
+  .price-discount { font-size: 1.8rem; font-weight: 800; color: var(--green); letter-spacing: -0.03em; }
+  .price-save {
+    font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--green); background: var(--green-light);
+    border: 1px solid #BBF7D0; padding: 2px 8px;
+  }
+  .price-note { font-size: 11px; color: var(--mid); margin-bottom: 1rem; line-height: 1.5; }
+  .btn-reserve {
+    width: 100%; background: var(--purple); color: #fff; font-family: var(--sans);
+    font-size: 13px; font-weight: 700; padding: 13px; border: none; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-reserve:hover { background: #6d28d9; }
+  .btn-reserve:active { transform: scale(0.98); }
+  .btn-sub-note { font-size: 10px; color: var(--mid); text-align: center; margin-top: 0.5rem; }
+
+  /* STATS */
+  .stats-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; background: var(--soft); }
+  .stat-item { flex: 1; padding: 1.4rem 1rem; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--purple); letter-spacing: -0.03em; }
+  .stat-label { font-size: 10px; color: var(--mid); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+  /* PROGRESS */
+  .section { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem; }
+  .section-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.75rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+  .section-desc { font-size: 0.95rem; color: var(--mid); margin-bottom: 2.5rem; max-width: 500px; line-height: 1.7; }
+
+  .progress-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .progress-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); }
+  .progress-pct { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--purple); }
+  .progress-bar-wrap { background: var(--border); height: 6px; margin-bottom: 2rem; }
+  .progress-bar-fill { height: 100%; background: var(--purple); width: 18%; }
+
+  .chapters-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .chapter-row { background: var(--white); display: flex; align-items: center; padding: 1rem 1.25rem; gap: 1rem; transition: background 0.12s; }
+  .chapter-row:hover { background: var(--purple-light); }
+  .ch-num { font-family: var(--mono); font-size: 10px; color: var(--mid); width: 28px; flex-shrink: 0; }
+  .ch-body { flex: 1; }
+  .ch-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .ch-desc { font-size: 11px; color: var(--mid); }
+  .ch-status { font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; white-space: nowrap; flex-shrink: 0; }
+  .st-done { background: var(--green-light); color: var(--green); border: 1px solid #BBF7D0; }
+  .st-wip  { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-mid); }
+  .st-next { background: var(--soft); color: var(--mid); border: 1px solid var(--border); }
+
+  .full-divider { border: none; border-top: 1px solid var(--border); }
+
+  /* ABOUT */
+  .about-section { background: var(--dark); padding: 5rem 2.5rem; }
+  .about-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+  .about-ey { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple-mid); margin-bottom: 1rem; }
+  .about-name { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1; margin-bottom: 0.4rem; }
+  .about-role { font-size: 11px; color: #4B5563; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .about-badges { display: flex; flex-direction: column; gap: 6px; }
+  .about-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid #1e1535; background: #130d2a;
+    color: var(--purple-mid); font-family: var(--mono);
+    font-size: 10px; padding: 5px 12px; letter-spacing: 0.08em; width: fit-content;
+  }
+  .about-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+  .about-bio { font-size: 0.95rem; color: #94A3B8; line-height: 1.8; margin-bottom: 1.5rem; }
+  .about-note { font-family: var(--mono); font-size: 10px; color: #374151; letter-spacing: 0.06em; border-top: 1px solid #1a1030; padding-top: 1rem; }
+  .about-note span { color: var(--purple-mid); }
+
+  /* NEWSLETTER */
+  .newsletter-section { background: var(--purple-light); border-top: 1px solid var(--purple-mid); border-bottom: 1px solid var(--purple-mid); padding: 3.5rem 2.5rem; }
+  .nl-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .nl-ey { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.5rem; }
+  .nl-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  .nl-desc { font-size: 13px; color: var(--mid); line-height: 1.7; }
+  .nl-perks { display: flex; flex-direction: column; gap: 6px; margin-top: 1rem; }
+  .nl-perk { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dark); }
+  .nl-perk::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+  .nl-form { display: flex; flex-direction: column; gap: 8px; }
+  .nl-form input {
+    background: var(--white); border: 1px solid var(--purple-mid);
+    color: var(--dark); font-family: var(--sans); font-size: 14px;
+    padding: 12px 16px; outline: none; transition: border-color 0.15s;
+  }
+  .nl-form input:focus { border-color: var(--purple); }
+  .nl-form input::placeholder { color: #94A3B8; }
+  .btn-nl {
+    background: var(--purple); color: #fff; font-family: var(--sans);
+    font-size: 13px; font-weight: 700; padding: 13px; border: none; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-nl:hover { background: #6d28d9; }
+  .nl-fine { font-size: 10px; color: var(--mid); }
+  .nl-ok {
+    display: none; background: var(--white); border: 1px solid var(--purple-mid);
+    color: var(--purple); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 16px;
+  }
+
+  /* PRE-ORDER */
+  .preorder-section { background: var(--dark); padding: 5rem 2.5rem; }
+  .preorder-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+  .po-ey { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple-mid); margin-bottom: 0.75rem; }
+  .po-title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; margin-bottom: 0.75rem; }
+  .po-title em { font-style: italic; color: var(--purple-mid); }
+  .po-desc { font-size: 14px; color: #94A3B8; line-height: 1.7; }
+  .po-box { background: #110a24; border: 1px solid #1e1535; padding: 2rem; }
+  .po-box-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #4B5563; margin-bottom: 1rem; }
+  .po-price-row { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.4rem; }
+  .po-full { font-size: 14px; color: #4B5563; text-decoration: line-through; }
+  .po-price { font-size: 2rem; font-weight: 800; color: #fff; letter-spacing: -0.03em; }
+  .po-save-badge {
+    background: #1e1535; border: 1px solid #4c1d95;
+    color: var(--purple-mid); font-family: var(--mono);
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 10px;
+  }
+  .po-note { font-size: 11px; color: #4B5563; margin-top: 0.75rem; margin-bottom: 1.25rem; line-height: 1.6; }
+  .btn-preorder {
+    width: 100%; background: var(--purple); color: #fff; font-family: var(--sans);
+    font-size: 13px; font-weight: 800; padding: 14px; border: none; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-preorder:hover { background: #6d28d9; }
+  .btn-preorder:active { transform: scale(0.98); }
+  .po-sub { font-size: 10px; color: #374151; text-align: center; margin-top: 0.6rem; }
+
+  /* FOOTER */
+  footer { padding: 1.5rem 2.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .ft-l { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+  .ft-r { font-family: var(--mono); font-size: 10px; color: #D1D5DB; }
+
+  @media (max-width: 640px) {
+    .hero-layout, .about-inner, .nl-inner, .preorder-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .stats-strip { flex-wrap: wrap; }
+    .stat-item { flex: 1 1 50%; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 2.2rem; }
+  }
+</style>
+
+<nav>
+  <span class="nav-brand">Tu Nombre Aquí</span>
+  <div class="nav-right">
+    <span class="nav-price-tag">Pre-venta $35.000</span>
+    <button class="nav-cta" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar ahora</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-chip"><div class="chip-dot"></div>Nuevo libro — En escritura</div>
+  <div class="hero-layout">
+    <div>
+      <p class="hero-kicker">// Guía completa de producción</p>
+      <h1>Guía para el<br>Productor Musical<br>en <em>Ableton Live</em></h1>
+      <p class="hero-subtitle">10 capítulos para llevar tu producción desde cero hasta un nivel profesional. Escrito por un Ableton Certified Trainer con 15 años de experiencia.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar con 25% off →</button>
+        <button class="btn-ghost" onclick="document.getElementById('progreso').scrollIntoView({behavior:'smooth'})">Ver el progreso</button>
+      </div>
+    </div>
+    <div>
+      <div class="book-wrap">
+        <div class="book">
+          <p class="book-label">// En escritura · 2025</p>
+          <p class="book-title">Guía para el Productor Musical en Ableton Live</p>
+          <p class="book-author">Tu Nombre Aquí</p>
+          <span class="book-badge">10 capítulos · 2025</span>
+          <div class="book-chapters">
+            <p class="book-ch done">✓ Cap 01 — Introducción</p>
+            <p class="book-ch done">✓ Cap 02 — Interfaz y flujo</p>
+            <p class="book-ch wip">↻ Cap 03 — En proceso...</p>
+            <p class="book-ch">· Cap 04</p>
+            <p class="book-ch">· Cap 05 — ···</p>
+          </div>
+        </div>
+      </div>
+      <div class="price-box">
+        <p class="price-box-label">// Precio de pre-venta</p>
+        <div class="price-row">
+          <span class="price-full">$45.000</span>
+          <span class="price-discount">$35.000</span>
+          <span class="price-save">−25%</span>
+        </div>
+        <p class="price-note">Precio válido solo durante la escritura. Sube a $45.000 al lanzamiento.</p>
+        <button class="btn-reserve" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar ahora →</button>
+        <p class="btn-sub-note">Acceso al PDF apenas esté listo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><p class="stat-num">10</p><p class="stat-label">Capítulos</p></div>
+  <div class="stat-item"><p class="stat-num">2/10</p><p class="stat-label">Completados</p></div>
+  <div class="stat-item"><p class="stat-num">$35K</p><p class="stat-label">Pre-venta</p></div>
+  <div class="stat-item"><p class="stat-num">15</p><p class="stat-label">Años de exp.</p></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="section" id="progreso">
+  <p class="section-eyebrow">// progreso del libro</p>
+  <h2>¿Cómo va el libro?</h2>
+  <p class="section-desc">El libro crece capítulo a capítulo. Quienes reservan ahora reciben cada capítulo a medida que sale.</p>
+  <div class="progress-header">
+    <span class="progress-label">Progreso general</span>
+    <span class="progress-pct">18% — 2 de 10 capítulos</span>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+  <div class="chapters-list">
+    <div class="chapter-row"><span class="ch-num">01</span><div class="ch-body"><p class="ch-title">Introducción y filosofía de la producción musical</p><p class="ch-desc">El enfoque del libro, cómo usarlo y qué necesitás saber antes de arrancar</p></div><span class="ch-status st-done">✓ Listo</span></div>
+    <div class="chapter-row"><span class="ch-num">02</span><div class="ch-body"><p class="ch-title">Interfaz, flujo de trabajo y configuración</p><p class="ch-desc">Session View vs Arrangement View, configuración de audio y MIDI</p></div><span class="ch-status st-done">✓ Listo</span></div>
+    <div class="chapter-row"><span class="ch-num">03</span><div class="ch-body"><p class="ch-title">Clips, loops y la Session View</p><p class="ch-desc">Cómo componer con clips, escenas y el sistema de lanzamiento</p></div><span class="ch-status st-wip">↻ En proceso</span></div>
+    <div class="chapter-row"><span class="ch-num">04</span><div class="ch-body"><p class="ch-title">Arrangement View y estructura de la canción</p><p class="ch-desc">Llevar ideas de la sesión al arrangement final</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">05</span><div class="ch-body"><p class="ch-title">Síntesis e instrumentos nativos</p><p class="ch-desc">Wavetable, Analog, Drift y los instrumentos de Live</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">06</span><div class="ch-body"><p class="ch-title">Efectos de audio y procesamiento</p><p class="ch-desc">Compresión, EQ, reverb, delay y el rack de efectos</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">07</span><div class="ch-body"><p class="ch-title">MIDI, automatización y modulación</p><p class="ch-desc">Control total del movimiento en tu sesión</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">08</span><div class="ch-body"><p class="ch-title">Mezcla dentro de Live</p><p class="ch-desc">Técnicas de mezcla sin salir del proyecto</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">09</span><div class="ch-body"><p class="ch-title">Max for Live y herramientas avanzadas</p><p class="ch-desc">Expandir Live con dispositivos M4L</p></div><span class="ch-status st-next">Próximo</span></div>
+    <div class="chapter-row"><span class="ch-num">10</span><div class="ch-body"><p class="ch-title">Performance en vivo y finalización</p><p class="ch-desc">Sets en vivo, exportar y publicar tu música</p></div><span class="ch-status st-next">Próximo</span></div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-inner">
+    <div>
+      <p class="about-ey">// El autor</p>
+      <p class="about-name">Tu Nombre Aquí</p>
+      <p class="about-role">Ableton Certified Trainer</p>
+      <div class="about-badges">
+        <span class="about-badge">15 años como Trainer</span>
+        <span class="about-badge">Docente de producción</span>
+        <span class="about-badge">Max for Live specialist</span>
+      </div>
+    </div>
+    <div>
+      <p class="about-bio">Reemplazá este texto con tu historia. Llevás 15 años como Trainer certificado de Ableton, enseñando producción musical y ayudando a músicos de todos los niveles a encontrar su flujo dentro de Live. Este libro es la destilación de todo lo que enseñás, escrito de la forma en que siempre quisiste que existiera.</p>
+      <p class="about-note">15 años de experiencia · <span>Ableton Certified Trainer</span> · autor del Max for Live Free Pack</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="nl-inner">
+    <div>
+      <p class="nl-ey">// Newsletter</p>
+      <p class="nl-title">Seguí el proceso<br>de escritura</p>
+      <p class="nl-desc">Suscribite y recibí novedades del libro, capítulos preview y recursos de producción musical.</p>
+      <div class="nl-perks">
+        <span class="nl-perk">Avances de capítulos antes del lanzamiento</span>
+        <span class="nl-perk">Tips y recursos de Ableton Live semanales</span>
+        <span class="nl-perk">Acceso anticipado a futuros packs y recursos</span>
+      </div>
+    </div>
+    <div>
+      <div class="nl-form" id="nlForm">
+        <input type="text" placeholder="Tu nombre" id="nlName" />
+        <input type="email" placeholder="tu@mail.com" id="nlEmail" />
+        <button class="btn-nl" onclick="handleNL()">Suscribirme gratis</button>
+        <p class="nl-fine">Sin spam. Podés darte de baja cuando quieras.</p>
+      </div>
+      <div class="nl-ok" id="nlOk">✓ Suscripto — te llegará un mail de bienvenida</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-ORDER -->
+<section class="preorder-section" id="reserva">
+  <div class="preorder-inner">
+    <div>
+      <p class="po-ey">// Pre-venta exclusiva</p>
+      <p class="po-title">Reservá ahora<br>con 25% de<br><em>descuento</em></p>
+      <p class="po-desc">El precio de pre-venta es exclusivo para quienes confían en el proyecto desde el inicio. Apenas salga el primer capítulo, recibís acceso inmediato. Al lanzamiento oficial, el precio sube a $45.000.</p>
+    </div>
+    <div class="po-box">
+      <p class="po-box-label">// Precio de pre-venta</p>
+      <div class="po-price-row">
+        <span class="po-full">$45.000</span>
+        <span class="po-price">$35.000</span>
+      </div>
+      <span class="po-save-badge">Ahorrás $10.000 — 25% off</span>
+      <p class="po-note">Incluye el libro completo en PDF · Actualizaciones futuras gratuitas · Acceso a comunidad de lectores</p>
+      <button class="btn-preorder">Reservar por $35.000 →</button>
+      <p class="po-sub">Acceso inmediato al cap 01 y 02</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft-l">Tu Nombre Aquí</span>
+  <span class="ft-r">© 2025 · Guía para el Productor Musical en Ableton Live</span>
+</footer>
+
+<script>
+  function handleNL() {
+    const email = document.getElementById('nlEmail');
+    if (!email.value || !email.value.includes('@')) {
+      email.style.borderColor = '#EF4444';
+      setTimeout(() => email.style.borderColor = '#C4B5FD', 1200);
+      return;
+    }
+    document.getElementById('nlForm').style.display = 'none';
+    document.getElementById('nlOk').style.display = 'block';
+  }
+</script>
